@@ -25,21 +25,21 @@ class ProductRepository {
     ),
     Product(
       id: '3',
-      nome: "Corretivo Líquido",
+      nome: "Base Líquida",
       categoria: "Maquiagem",
       preco: 12.20,
       avaliacao: 5.0,
       URLimg:
-          'https://i.pinimg.com/736x/87/31/bd/8731bd3fd5726f39e25ab20e5c157f73.jpg',
+          'https://images.pexels.com/photos/36701023/pexels-photo-36701023.jpeg',
     ),
     Product(
-      id: '2',
-      nome: "Iluminador",
+      id: '4',
+      nome: "Perfume Daisy",
       categoria: "Maquiagem",
       preco: 20.50,
       avaliacao: 4.9,
       URLimg:
-          'https://images.unsplash.com/photo-1547887538-047f814bfb64?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+          'https://images.pexels.com/photos/5566046/pexels-photo-5566046.jpeg',
     ),
   ];
 

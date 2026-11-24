@@ -15,7 +15,7 @@ class ProductListLoad extends ProductListState {}
 class ProductListSucess extends ProductListState {
   final List<Product> produtos;
   //exibe produtos
-  ProductListSucess({required this.produtos});
+  ProductListSucess({required this.produtos}); //pode ser usado o método pegarTodos() do repository
 }
 
 //Estado Failure

@@ -31,13 +31,13 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
         emit(ProductListSucess(produtos: dados)); //se a lista de produtos não estiver vazia, libera o estado de sucesso
       } else {
         /**4 - Emite estado Failure */
-        emit(ProductListFailure(mensg: "Sem dados!")); //se a lista de produtos estiver vazia, libera o estado de falha
+        emit(ProductListFailure(mensg: "Não foi possível carregar os produtos")); //se a lista de produtos estiver vazia, libera o estado de falha
       }
 
     });
 
     //evento de inicializar
-    add(ProductListInitialize());
+    //add(ProductListInitialize());
   }
 
 }
