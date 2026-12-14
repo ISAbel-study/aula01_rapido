@@ -9,7 +9,7 @@
 */
 
 class Product {
-  String id;
+  int id;
   String nome;
   String categoria;
   double preco;
