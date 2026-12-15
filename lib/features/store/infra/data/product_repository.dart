@@ -28,8 +28,14 @@ class ProductRepository {
 
         produtos.add(p);
       }
+    } else{
+      throw Exception();
     }
+
     return produtos;
   }
 
 }
+//não ter internet
+//não vir conexão com o servidor
+//os tipos estarem errados

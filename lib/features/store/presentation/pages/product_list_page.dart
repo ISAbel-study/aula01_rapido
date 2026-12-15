@@ -31,16 +31,26 @@ class ProductListPage extends StatelessWidget {
         // Cria o Bloc E dispara o Initialize assim que ele é criado
         create:(context) => ProductListBloc()..add(ProductListInitialize()),
         child:  Scaffold(
-        appBar: AppBar(title: const Text("Catálogo de Produtos", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),),
-        toolbarHeight: 60, //altura da toolbar
-        backgroundColor: const Color.fromARGB(255, 237, 145, 185), //cor da toolbar
-        actions: [
-           IconButton(
-             icon: const Icon(Icons.shopping_bag_outlined),
-             onPressed: () {},
-           ),
-        ],
-        ), //colocar ícone dps, colocar cor dps
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(56),
+          child: BlocBuilder<ProductListBloc, ProductListState>(
+            builder:(context, state) => AppBar
+            (title: const Text("Catálogo de Produtos", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),),
+            toolbarHeight: 60, //altura da toolbar
+            backgroundColor: const Color.fromARGB(255, 237, 145, 185), //cor da toolbar
+            actions: state is ProductListSucess 
+            ? [
+              IconButton(
+                onPressed: () => context.read<ProductListBloc>().add(
+                  ProductListChangeSort(),
+                ),
+                icon: Icon(Icons.sort),
+                ),
+              ] : []
+          ,),
+        )
+        ),
+
         body: BlocBuilder<ProductListBloc, ProductListState>( //BlocBuilder é um widget que constrói a interface do usuário com base no estado atual do Bloc
           builder: (context, state) {
             //joguinho de if/else
@@ -89,8 +99,8 @@ class ProductListPage extends StatelessWidget {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.center, //alinhar no centro
                 children: [
-                  Center(child: Text("(${state.mensg})", style: TextStyle(fontSize: 16))
-                )],
+                  Center(child: Text("${state.mensg}", style: TextStyle(fontSize: 16)))
+                ],
               );
             }
 

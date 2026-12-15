@@ -17,36 +17,31 @@ import 'package:http/http.dart' as http;
 
 class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   final ProductRepository produtoRepo = ProductRepository();
+  List<Product> dados = [];
+  bool orderCrescente = true;
 
   ProductListBloc() : super(ProductListLoad()) {
-    //primeiro estado
-    /**1 - Inicializar */
-    //quando a página iniciar, vai liberar o evento de inicializar
     on<ProductListInitialize>((event, emit) async {
-      /**2 - Emite estado Loading
-      emit(
-        ProductListLoad(),
-      ); //após a página iniciar, vai liberar o estado de carregamento
-      await Future.delayed(Duration(seconds: 3)); //espera 3 segundos*/
 
       try {
-        final List<Product> dados = await produtoRepo.all();
-        if (dados.isNotEmpty) {
-          emit(ProductListSucess(produtos: dados));
-        } else {
-          emit(ProductListFailure(mensg: 'Não há produtos disponíveis.'));
-        }
-      } on http.ClientException catch (error) {
-        emit(ProductListFailure(mensg: error.message));
-      } on FormatException {
-        emit(
-          ProductListFailure(
-            mensg: 'A resposta do servidor está em formato inválido.',
-          ),
-        );
+        dados = await produtoRepo.all();
+        //ordenando a lista
+        dados.sort((a, b) => a.preco.compareTo(b.preco) * (orderCrescente ? 1 : -1)); //compara o preço do produto a com o preço do produto b
+
+        emit(ProductListSucess(produtos: dados));
+      } catch (e) {
+        emit(ProductListFailure(mensg: "Erro ao carregar produtos"));
       }
     });
 
+    on<ProductListChangeSort>((event, emit) {
+      try {
+        orderCrescente = !orderCrescente; //inverte a ordem de classificação
+        dados.sort((a, b) => a.preco.compareTo(b.preco) * (orderCrescente ? 1 : -1));
+        emit(ProductListSucess(produtos: dados));
+      } catch (e) {
+        emit(ProductListFailure(mensg: "Erro ao ordenar produtos"));
+      }    });
     //evento de inicializar
     //add(ProductListInitialize());
   }
