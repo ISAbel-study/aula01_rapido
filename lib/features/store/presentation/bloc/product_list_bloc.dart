@@ -22,7 +22,6 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
 
   ProductListBloc() : super(ProductListLoad()) {
     on<ProductListInitialize>((event, emit) async {
-
       try {
         dados = await produtoRepo.all();
         //ordenando a lista
@@ -41,7 +40,26 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
         emit(ProductListSucess(produtos: dados));
       } catch (e) {
         emit(ProductListFailure(mensg: "Erro ao ordenar produtos"));
-      }    });
+      }    
+    });
+
+    on<ProductListSearch>((event, emit) async {
+      if (event.text.length < 3) {
+        return; //não faz nada se o texto for menor que 3 caracteres
+      }
+
+      emit(ProductListLoad()); //emite o estado de carregando enquanto busca os produtos
+      try {
+        dados = await produtoRepo.search(text: event.text);
+        //ordenando a lista
+        dados.sort((a, b) => a.preco.compareTo(b.preco) * (orderCrescente ? 1 : -1));
+
+        emit(ProductListSucess(produtos: dados));
+      } catch (e) {
+        emit(ProductListFailure(mensg: "Erro ao buscar produtos"));
+      }
+    });
+
     //evento de inicializar
     //add(ProductListInitialize());
   }

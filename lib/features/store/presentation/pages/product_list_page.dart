@@ -1,18 +1,3 @@
-//Fazer uma tela chamada ProductListPage que deve ser um StatelessWidget.
-//usar o widget Scaffold para estruturar a página
-//No body do Scaffold, colocar  um ListView contendo alguns ListTile com informações estáticas de produtos
-//Pra mostrar as imagens dos produtos, use o widget Image.network(carregar imagens diretamente de uma URL da internet)
-//Add o import dessa página no home.dart; um novo item à lista de módulos em home.dart redirecionando para a nova página criada
-
-/*Dicas para o ListView
- * nome do produto: Title
- Estrutura:
-  * Subtitle
-      -> Column
-          -> Tat 
-          -> Row
-*/
-
 //Tela 'produz' eventos e recebe estados
 
 import 'package:aula01/features/store/domain/entities/product.dart'; 
@@ -23,7 +8,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 
 class ProductListPage extends StatelessWidget {
-  const ProductListPage({super.key});
+  final TextEditingController crtl = TextEditingController();
+
+  ProductListPage({super.key});
 
   @override //'override' indica que o método está sendo sobrescrito da classe pai
   Widget build(BuildContext context) {
@@ -58,38 +45,66 @@ class ProductListPage extends StatelessWidget {
             //1 - Se estado for igual Sucess
             if (state is ProductListSucess) {
               //constrói a lista de acordo com os dados de forma dinâmica
-              return  ListView.builder(
-              itemCount: state.produtos.length,
-              itemBuilder: (BuildContext context, int i) {
-                Product produto = state.produtos[i];
-                return Card( //envolvendo o listile com o Card, para dar um efeito de cartão
-                    child: ListTile(
-                    leading: Image.network(
-                        produto.URLimg,
-                        width: 70,
-                        height: 70,
-                        fit: BoxFit.cover,
-                        ),//leading - img pequena
-                        title: Text("${produto.nome}", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
-                        subtitle: Column( //dentro de subtitle vem uma Column
-                          crossAxisAlignment: CrossAxisAlignment.start, //para alinhar os textos à esquerda
-                          children: [
-                            Text("${produto.categoria}"),
-                            //inserir Row para preço + avaliações
-                            Row(
-                              children: [
-                                Text("RS ${produto.preco}", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold, color: const Color.fromARGB(255, 205, 108, 150)),),
-                                SizedBox(width: 10), //espaço entre o preco e a avaliação
-                                Icon(Icons.star, color: const Color.fromARGB(255, 252, 229, 50), size: 16), //ícone da estrela
-                                Text("${produto.avaliacao}"),
-                              ],
-                          )
-                        ],
+              return Column(
+                children:[
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: SearchBar(
+                      //barra de pesquisa
+                      controller: crtl,
+                      autoFocus: true,
+                      hintText: "Pesquisar...",
+                      trailing:[
+                        IconButton(onPressed: () {
+                          //limpar a Search Bar e realizar a busca novamente
+                          crtl.clear();
+                          context.read<ProductListBloc>().add(ProductListInitialize());
+                        }, icon: Icon(Icons.cancel)),
+                      ],
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.0),
+                        ),
                       ),
-                      trailing: Icon(Icons.chevron_right),
-                    ),
-                  );
-                },
+                      onChanged: (value) => context.read<ProductListBloc>().add(ProductListSearch(text: value),),
+                    ), 
+                  ),
+                  Expanded(
+                    child:  ListView.builder( 
+                    itemCount: state.produtos.length,
+                    itemBuilder: (BuildContext context, int i) {
+                      Product produto = state.produtos[i];
+                      return Card( //envolvendo o listile com o Card, para dar um efeito de cartão
+                          child: ListTile(
+                          leading: Image.network(
+                              produto.URLimg,
+                              width: 70,
+                              height: 70,
+                              fit: BoxFit.cover,
+                              ),//leading - img pequena
+                              title: Text("${produto.nome}", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
+                              subtitle: Column( //dentro de subtitle vem uma Column
+                                crossAxisAlignment: CrossAxisAlignment.start, //para alinhar os textos à esquerda
+                                children: [
+                                  Text("${produto.categoria}"),
+                                  //inserir Row para preço + avaliações
+                                  Row(
+                                    children: [
+                                      Text("RS ${produto.preco}", style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold, color: const Color.fromARGB(255, 205, 108, 150)),),
+                                      SizedBox(width: 10), //espaço entre o preco e a avaliação
+                                      Icon(Icons.star, color: const Color.fromARGB(255, 252, 229, 50), size: 16), //ícone da estrela
+                                      Text("${produto.avaliacao}"),
+                                    ],
+                                )
+                              ],
+                            ),
+                            trailing: Icon(Icons.chevron_right),
+                          ),
+                        );
+                      },
+                    )
+                  ),
+                ],
               );
             }         
           
@@ -118,6 +133,24 @@ class ProductListPage extends StatelessWidget {
     );
   }
 }
+
+/** 
+Criar Tela para detalhe do Produto com Avaliações
+Classe Base:
+  ProductDetails
+    * Bloc
+    * Page
+    * State
+ */
+
+//Dps do ListView.builder:
+/** Column
+      Padding
+        Search Bar
+      Expanded
+        ListView.builder
+ */
+
 
 /**
             ListView(
