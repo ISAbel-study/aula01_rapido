@@ -140,7 +140,7 @@ Classe Base:
   ProductDetails
     * Bloc
     * Page
-    * State
+    * state
  */
 
 //Dps do ListView.builder:
