@@ -143,15 +143,6 @@ Classe Base:
     * state
  */
 
-//Dps do ListView.builder:
-/** Column
-      Padding
-        Search Bar
-      Expanded
-        ListView.builder
- */
-
-
 /**
             ListView(
               padding: EdgeInsets.symmetric(horizontal: 10),
